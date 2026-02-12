@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Beautiful Coincidence - Romantic Story</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-color: #2c2c2c;
+            --accent: #ff5c8d;
+            --heading: #b30059;
+        }
+
+        body.dark {
+            --bg-color: #0f0f1a;
+            --card-bg: rgba(20, 20, 40, 0.8);
+            --text-color: #f2f2f2;
+            --accent: #ff6fa5;
+            --heading: #ff9ac1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat fixed;
+            min-height: 100vh;
+            color: var(--text-color);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            padding: 30px 15px;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.6), rgba(255, 105, 180, 0.6));
+            z-index: -1;
+        }
+
+        body.dark::before {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.85), rgba(10, 10, 30, 0.85));
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+            margin-bottom: 25px;
+        }
+
+        .toggle-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255, 92, 141, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 92, 141, 0.6);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 45px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.65);
+            border-left: 6px solid var(--accent);
+            border-radius: 18px;
+            padding: 28px 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(255, 92, 141, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.dark .section {
+            background: rgba(30, 30, 60, 0.7);
+        }
+
+        .section:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 50px rgba(255, 92, 141, 0.3);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--heading);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .moral {
+            background: linear-gradient(135deg, #ff5c8d, #ff8fab);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 15px 40px rgba(255, 92, 141, 0.5);
+            margin-top: 50px;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        body.dark footer {
+            color: #bbb;
+        }
+
+        .audio-btn {
+            display: inline-block;
+            margin: 20px auto 0;
+            background: linear-gradient(135deg, #ff5c8d, #ff8fab);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 92, 141, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .audio-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 92, 141, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div></div>
+        <button class="toggle-btn" onclick="toggleMode()">🌙 Toggle Dark/Light</button>
+    </div>
+
+    <div class="container">
+        <h1>🌸 A Beautiful Coincidence 🌸</h1>
+        <p class="subtitle">(A real Japanese-style love story)</p>
+
+        <div style="text-align:center;">
+            <button class="audio-btn" onclick="playNarration()">🔊 Play Story Narration</button>
+        </div>
+
+        <div class="section" data-aos="fade-up">
+            <h2>🌅 First Meeting</h2>
+            <p>One evening, a beautiful girl came to me and asked for my bicycle to ride. I gave it to her. She rode it
+                and returned it politely. Then she said, “I am a beautiful girl, so everyone wants me to be their
+                girlfriend, but I don’t like any boy except you.”</p>
+            <p>The boy replied, “There is a reason. You go home now. Tomorrow I will talk to you.” He wanted to become
+                an engineer and believed that if he made her his girlfriend, his studies would get disturbed.</p>
+        </div>
+
+        <div class="section" data-aos="fade-up">
+            <h2>🌇 The Next Day</h2>
+            <p>The next evening, I was playing with my friends. I became tired and sat beside the ground. Then the same
+                girl came and asked, “Why are you sitting?”</p>
+            <p>I replied, “I am tired.”</p>
+            <p>She said, “You gave me attention yesterday and said you don’t like any boy except me. What does that
+                mean?”</p>
+            <p>I replied, “I like you, but I don’t want to make you my girlfriend. We can be friends.”</p>
+            <p>The girl looked sad and went home.</p>
+        </div>
+
+        <div class="section" data-aos="fade-up">
+            <h2>🎭 The Girl’s Plan</h2>
+            <p>The next day, the girl thought that if she went near him again, he might make her his girlfriend. In the
+                evening, she went to him and asked to play hide and seek.</p>
+            <p>The boy agreed. The girl, the boy, and some children started playing, but she noticed that he was not
+                giving her special attention. After some time, she realized that her plan had failed. Then she decided
+                to try Plan B.</p>
+        </div>
+
+        <div class="section" data-aos="fade-up">
+            <h2>💬 Getting to Know Each Other</h2>
+            <p>The girl went to the boy and started talking about herself and him. She asked questions like: “What is
+                your favorite dish?” “What is your favorite color?” “What do you want to become in the future?”</p>
+            <p>Slowly, they became good friends.</p>
+        </div>
+
+        <div class="section" data-aos="fade-up">
+            <h2>❤️ Feelings Grow</h2>
+            <p>The next night, the girl felt something different — she felt love. She thought that she loved him very
+                much. She waited for her birthday, hoping he would wish her.</p>
+            <p>On her birthday, the boy did not forget. He wished her warmly and gave her a beautiful dress and
+                chocolates.</p>
+            <p>She replied happily, “If I say ok, will you be my Valentine?”</p>
+        </div>
+
+        <div class="section" data-aos="fade-up">
+            <h2>💍 The Truth and the Promise</h2>
+            <p>The boy smiled and said, “Yes, but only after we complete our studies and achieve our goals.”</p>
+            <p>The girl agreed. From that day, they supported each other in studies and life. Their friendship turned
+                into a strong bond of love and trust.</p>
+        </div>
+
+        <div class="moral" data-aos="zoom-in">
+            ✨ Moral of the Story: True love waits, understands, and supports dreams. ✨
+        </div>
+
+        <footer>
+            © 2026 | Story by You | Published by Raunak@rya
+        </footer>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 900,
+            once: true
+        });
+
+        function toggleMode() {
+            document.body.classList.toggle('dark');
+        }
+
+        function playNarration() {
+            const text = `
+        A Beautiful Coincidence.
+        One evening, a beautiful girl came to me and asked for my bicycle...
+        True love waits, understands, and supports dreams.
+        `;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            utterance.voice = speechSynthesis.getVoices().find(v => v.lang.includes('en')) || null;
+            speechSynthesis.speak(utterance);
+        }
+    </script>
+
+</body>
+
+</html>
